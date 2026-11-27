@@ -87,7 +87,9 @@ section{padding-block:clamp(56px,8vw,96px)}
 .hero-video{margin:0;align-self:center}
 .video-frame{border:8px solid var(--wood);border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35);background:var(--wood)}
 .video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b3a4c}
-.hero-video figcaption{font-size:.88rem;color:#ffe3a6;text-align:center;margin-top:8px;font-weight:600}
+.hero-video figcaption{font-size:.88rem;color:#ffe3a6;margin-top:10px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-full{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.85rem;border:2px solid #ffe3a6;background:transparent;color:#ffe3a6;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
+.btn-full:hover{background:#ffe3a6;color:#3b2405}
 .board-frame{margin-top:44px;border:10px solid var(--wood);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;background:var(--wood)}
 .board-cap{font-size:.85rem;color:var(--muted);margin-top:10px;text-align:center}
 
@@ -230,10 +232,10 @@ dialog button{font:inherit;border:0;background:var(--gold);color:var(--gold-ink)
         </ul>
       </div>
       <figure class="hero-video">
-        <div class="video-frame"><video controls preload="metadata" playsinline poster="img/video_poster.jpg" aria-label="Video: come si gioca a The Treasure Family Game">
+        <div class="video-frame"><video id="hero-video" controls preload="metadata" playsinline poster="img/video_poster.jpg" aria-label="Video: come si gioca a The Treasure Family Game">
           <source src="video/The_Treasure_Family_Game_Come_si_gioca.mp4" type="video/mp4">
         </video></div>
-        <figcaption>Come si gioca, in meno di 4 minuti</figcaption>
+        <figcaption><span>Come si gioca, in meno di 4 minuti</span><button type="button" id="video-full" class="btn-full"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Schermo intero</button></figcaption>
       </figure>
     </div>
     <div class="board-frame"><picture><source media="(max-width:700px)" srcset="img/tabellone_mobile.jpg" width="900" height="431"><img src="img/tabellone.jpg" alt="Il tabellone completo: 120 caselle tra il veliero pirata, il vulcano e l'isola del teschio, con i personaggi ai lati" width="1709" height="819"></picture></div>
@@ -457,6 +459,18 @@ dialog button{font:inherit;border:0;background:var(--gold);color:var(--gold-ink)
   });
   document.getElementById('zoom-close').addEventListener('click',function(){d.close();});
   d.addEventListener('click',function(e){if(e.target===d)d.close();});
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('hero-video'), b=document.getElementById('video-full');
+  if(!v||!b) return;
+  b.addEventListener('click',function(){
+    if(v.requestFullscreen){ v.requestFullscreen().catch(function(){}); }
+    else if(v.webkitRequestFullscreen){ v.webkitRequestFullscreen(); }
+    else if(v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); }
+    if(v.paused){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  });
 })();
 </script>
 </body>
