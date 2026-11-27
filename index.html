@@ -102,6 +102,10 @@ section{padding-block:clamp(56px,8vw,96px)}
 .feature{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:22px}
 .feature h3{color:var(--red)}
 .feature p{font-size:.95rem;color:var(--muted)}
+.callout{margin:0 0 28px;max-width:760px;background:#fff3cf;border:2px solid var(--gold);border-radius:18px;padding:16px 20px;display:grid;gap:6px;color:#2e1a0b}
+.callout h3{color:var(--red)}
+:root[data-theme="dark"] .callout{background:#2a2412;color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .callout{background:#2a2412;color:var(--ink)}}
 .shark{display:inline-block;width:1.2em;vertical-align:-.15em}
 
 /* i detti */
@@ -240,11 +244,12 @@ dialog button{font:inherit;border:0;background:var(--gold);color:var(--gold-ink)
       <h2>Niente dadi: la pedina avanza quando la famiglia si dà da fare</h2>
       <p class="lead">Ogni giorno la ciurma completa le sue missioni, raccoglie dobloni e li trasforma in carte del Diario di Viaggio. Sono le carte a dire di quante caselle si avanza.</p>
     </div>
+    <aside class="callout"><h3>Non è un gioco di dadi</h3><p>Si gioca mettendo in atto le buone abitudini, ma un po' di fortuna c'è sempre: le carte fanno avanzare, arretrare o stare fermi. È come nella vita di ogni giorno, dove l'impegno non dà sempre l'esito sperato, ma la costanza ci aiuta a raggiungere i nostri traguardi.</p></aside>
     <ol class="steps">
-      <li><span class="tile t1">1</span><h3>Completa le missioni</h3><p>Missioni di gruppo per tutta la famiglia, appese alla bacheca, e missioni personali scelte da ognuno.</p></li>
+      <li><span class="tile t1">1</span><h3>Completa le missioni</h3><p>Fino a 3 missioni di gruppo per tutta la famiglia, appese alla bacheca, e missioni personali scelte da ognuno.</p></li>
       <li><span class="tile t2">2</span><h3>Guadagna dobloni</h3><p>Ogni missione vale da 1 a 3 dobloni d'oro, da custodire nel proprio borsellino.</p></li>
-      <li><span class="tile t3">3</span><h3>Pesca il Diario</h3><p>Ogni 5 dobloni si pesca una carta del Diario di Viaggio, con una notizia buffa dall'isola e un detto.</p></li>
-      <li><span class="tile t4">4</span><h3>Avanza verso il tesoro</h3><p>La carta sposta la pedina avanti, a volte indietro. Le caselle colorate riservano sorprese.</p></li>
+      <li><span class="tile t3">3</span><h3>Pesca il Diario</h3><p>All'ora della ciurma si pesca una carta del Diario per ogni missione di gruppo completata e per ogni 5 dobloni: una notizia buffa dall'isola e un detto.</p></li>
+      <li><span class="tile t4">4</span><h3>Avanza verso il tesoro</h3><p>La carta sposta la pedina avanti, a volte indietro, a volte la tiene ferma. Le caselle colorate riservano sorprese.</p></li>
     </ol>
     <div class="features">
       <div class="feature">
