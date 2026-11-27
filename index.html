@@ -84,6 +84,10 @@ section{padding-block:clamp(56px,8vw,96px)}
 .hero-cards img:nth-child(3){left:66%;top:34px;transform:rotate(5deg)}
 @media (max-width:860px){.hero-cards{height:260px;max-width:520px;margin-inline:auto;width:100%}.hero-cards img{width:31%}}
 .board-frame img{width:100%;height:auto}
+.hero-video{margin:0;align-self:center}
+.video-frame{border:8px solid var(--wood);border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35);background:var(--wood)}
+.video-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b3a4c}
+.hero-video figcaption{font-size:.88rem;color:#ffe3a6;text-align:center;margin-top:8px;font-weight:600}
 .board-frame{margin-top:44px;border:10px solid var(--wood);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;background:var(--wood)}
 .board-cap{font-size:.85rem;color:var(--muted);margin-top:10px;text-align:center}
 
@@ -225,11 +229,12 @@ dialog button{font:inherit;border:0;background:var(--gold);color:var(--gold-ink)
           <li><b>IT · EN</b>in italiano e in inglese</li>
         </ul>
       </div>
-      <div class="hero-cards" aria-hidden="true">
-        <img src="img/card_d1.jpg" alt="">
-        <img src="img/card_mi.jpg" alt="">
-        <img src="img/card_d2.jpg" alt="">
-      </div>
+      <figure class="hero-video">
+        <div class="video-frame"><video controls preload="metadata" playsinline poster="img/video_poster.jpg" aria-label="Video: come si gioca a The Treasure Family Game">
+          <source src="video/The_Treasure_Family_Game_Come_si_gioca.mp4" type="video/mp4">
+        </video></div>
+        <figcaption>Come si gioca, in meno di 4 minuti</figcaption>
+      </figure>
     </div>
     <div class="board-frame"><picture><source media="(max-width:700px)" srcset="img/tabellone_mobile.jpg" width="900" height="431"><img src="img/tabellone.jpg" alt="Il tabellone completo: 120 caselle tra il veliero pirata, il vulcano e l'isola del teschio, con i personaggi ai lati" width="1709" height="819"></picture></div>
     <p class="board-cap">Il tabellone completo, 62 × 30 cm: dalla Partenza alla casella 120, dove aspetta il tesoro.</p>
